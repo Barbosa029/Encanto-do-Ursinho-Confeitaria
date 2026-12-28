@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encanto do Ursinho | Alta Confeitaria Artesanal</title>
+    <meta name="description" content="Encanto do Ursinho por Vitória Valentim. Bolos artesanais, doces finos, tortas e caixas presente feitas com carinho. Agende sua encomenda.">
+    <link rel="icon" type="image/jpeg" href="image_e11a34.jpg">
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração personalizada da Paleta de Alta Confeitaria -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanilla: '#FDF8F5',
+                        chocolate: '#3D231D',
+                        'chocolate-soft': '#6B4C45',
+                        raspberry: '#C84B6E',
+                        'raspberry-dark': '#A33455',
+                        petal: '#FCE8EE',
+                        sage: '#5E7A65',
+                        'sage-light': '#EBF2EC',
+                        gold: '#C99D4E',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 36px -10px rgba(61, 35, 29, 0.08)',
+                        'glow': '0 10px 28px -5px rgba(200, 75, 110, 0.38)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP 3.12.5 + ScrollTrigger via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        body {
+            background-color: #FDF8F5;
+            color: #3D231D;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Classes utilitárias customizadas */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .glass-nav {
+            background: rgba(253, 248, 245, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(200, 75, 110, 0.12);
+        }
+
+        .shadow-soft {
+            box-shadow: 0 12px 36px -10px rgba(61, 35, 29, 0.08);
+        }
+
+        .shadow-glow {
+            box-shadow: 0 10px 28px -5px rgba(200, 75, 110, 0.38);
+        }
+
+        /* Cursor de digitação */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.05em;
+            background-color: #C84B6E;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.85s infinite;
+        }
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Scrollbar delicada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E6C8D1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C84B6E;
+        }
+
+        /* Esconder scrollbar na barra de filtros mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-petal selection:text-chocolate">
+
+    <!-- PRELOADER DELICADO COM A LOGO ENCANTO DO URSINHO -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-vanilla flex flex-col items-center justify-center">
+        <div class="relative flex flex-col items-center">
+            <div class="relative flex items-center justify-center mb-5">
+                <div id="preloader-logo-wrap" class="w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-tr from-gold/50 via-petal to-gold/40 shadow-2xl">
+                    <img
+                        id="preloader-logo"
+                        src="./img/image.png"
+                        alt="Logo Encanto do Ursinho"
+                        onerror="this.src='https://placehold.co/300x300/E8C9AE/3D231D?text=Encanto+do+Ursinho'"
+                        class="w-full h-full rounded-full object-cover bg-[#E8C9AE]"
+                    >
+                </div>
+            </div>
+            <span id="preloader-title" class="font-serif text-3xl md:text-4xl italic font-semibold text-chocolate tracking-wide opacity-0">
+                Encanto do Ursinho
+            </span>
+            <span id="preloader-sub" class="text-xs uppercase tracking-[0.3em] text-sage mt-1.5 opacity-0">
+                Confeitaria Artesanal
+            </span>
+        </div>
+    </div>
+
+    <!-- Elementos Botânicos Sutis de Fundo -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-45">
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-petal/70 blur-3xl"></div>
+        <div class="absolute top-1/2 -left-32 w-80 h-80 rounded-full bg-sage-light/80 blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-petal/50 blur-3xl"></div>
+    </div>
+
+    <!-- NAVBAR FIXA GLASSMORPHISM -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Encanto do Ursinho -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <img
+                        src="./img/image.png"
+                        alt="Logo Encanto do Ursinho"
+                        onerror="this.src='https://placehold.co/100x100/E8C9AE/3D231D?text=EU'"
+                        class="w-11 h-11 rounded-full object-cover border-2 border-gold/40 shadow-sm bg-[#E8C9AE] transition-transform duration-500 group-hover:scale-105"
+                    >
+                    <div class="flex flex-col">
+                        <span class="font-serif text-2xl font-semibold italic leading-none text-chocolate">Encanto do Ursinho</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-sage font-medium mt-0.5">Confeitaria</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-chocolate-soft">
+                    <a href="#inicio" class="hover:text-raspberry transition-colors">Início</a>
+                    <a href="#cardapio" class="hover:text-raspberry transition-colors">Cardápio</a>
+                    <a href="#sobre" class="hover:text-raspberry transition-colors">Sobre Nós</a>
+                    <a href="#como-funciona" class="hover:text-raspberry transition-colors">Como Funciona</a>
+                    <a href="#contato" class="hover:text-raspberry transition-colors">Contato</a>
+                </nav>
+
+                <!-- Botão Sacola / Agendamento no Cabeçalho + Menu Mobile -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openDrawer()" class="relative inline-flex items-center gap-2 bg-raspberry hover:bg-raspberry-dark text-white text-sm font-medium px-4 sm:px-5 py-2.5 rounded-full shadow-glow transition-all duration-300 hover:-translate-y-0.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Agendar Doces</span>
+                        <span class="sm:hidden">Sacola</span>
+                        <span id="nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-white text-raspberry rounded-full">0</span>
+                    </button>
+
+                    <!-- Botão Menu Mobile -->
+                    <button onclick="toggleMobileMenu()" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-full text-chocolate hover:bg-petal/70 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-vanilla/95 backdrop-blur-lg border-t border-petal px-6 py-5 space-y-4 shadow-soft">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block text-base font-medium text-chocolate hover:text-raspberry">Início</a>
+            <a href="#cardapio" onclick="toggleMobileMenu()" class="block text-base font-medium text-chocolate hover:text-raspberry">Cardápio</a>
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block text-base font-medium text-chocolate hover:text-raspberry">Sobre Nós</a>
+            <a href="#como-funciona" onclick="toggleMobileMenu()" class="block text-base font-medium text-chocolate hover:text-raspberry">Como Funciona</a>
+            <a href="#contato" onclick="toggleMobileMenu()" class="block text-base font-medium text-chocolate hover:text-raspberry">Contato</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 1. HERO SECTION ENCANTADORA -->
+        <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+            <!-- Ícones flutuantes decorativos na Hero (Ursinho, Borboleta e Flor) -->
+            <div class="hero-float-bear hidden xl:block absolute top-32 left-10 pointer-events-none opacity-85">
+                <svg class="w-16 h-16 drop-shadow-sm" viewBox="0 0 80 80" fill="none">
+                    <circle cx="22" cy="24" r="9.5" fill="#D4A373"/>
+                    <circle cx="22" cy="24" r="5" fill="#FCE8EE"/>
+                    <circle cx="58" cy="24" r="9.5" fill="#D4A373"/>
+                    <circle cx="58" cy="24" r="5" fill="#FCE8EE"/>
+                    <ellipse cx="40" cy="44" rx="23" ry="20" fill="#DDB085"/>
+                    <ellipse cx="25" cy="48" rx="4" ry="2.5" fill="#F29CB0" fill-opacity="0.7"/>
+                    <ellipse cx="55" cy="48" rx="4" ry="2.5" fill="#F29CB0" fill-opacity="0.7"/>
+                    <ellipse cx="40" cy="49" rx="8.5" ry="6.5" fill="#FDF8F5"/>
+                    <ellipse cx="40" cy="46.5" rx="3" ry="2" fill="#3D231D"/>
+                    <path d="M37 51C38.5 52.5 41.5 52.5 43 51" stroke="#3D231D" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="32" cy="41" r="2.4" fill="#3D231D"/>
+                    <circle cx="48" cy="41" r="2.4" fill="#3D231D"/>
+                </svg>
+            </div>
+
+            <div class="hero-float-butterfly hidden xl:block absolute top-40 right-14 pointer-events-none text-raspberry/60">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 32C26 18 10 12 8 24C6 34 18 38 28 35C20 40 14 52 24 54C30 55 32 44 32 36Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+                    <path d="M32 32C38 18 54 12 56 24C58 34 46 38 36 35C44 40 50 52 40 54C34 55 32 44 32 36Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                    
+                    <!-- Coluna de Texto -->
+                    <div class="lg:col-span-6 text-center lg:text-left">
+                        <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-light/95 border border-sage/20 text-sage text-xs font-semibold uppercase tracking-widest mb-6">
+                            <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+                            Alta Confeitaria 100% Artesanal
+                        </div>
+
+                        <h1 class="hero-stagger font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-semibold text-chocolate leading-[1.06] tracking-tight mb-5">
+                            Bem-vindo ao <br>
+                            <span class="italic text-raspberry font-normal">Encanto do Ursinho</span>
+                        </h1>
+
+                        <div class="hero-stagger h-8 sm:h-9 mb-4 flex items-center justify-center lg:justify-start">
+                            <p class="font-serif italic text-xl sm:text-2xl text-gold font-medium">
+                                <span id="typing-text"></span><span class="typing-cursor"></span>
+                            </p>
+                        </div>
+
+                        <p class="hero-stagger text-base sm:text-lg text-chocolate-soft leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+                            Cada bolo, torta e doce fino nasce de um sonho encantado: ingredientes nobres, acabamento delicado e muito carinho para transformar o seu momento em uma memória inesquecível.
+                        </p>
+
+                        <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#cardapio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-chocolate hover:bg-raspberry text-white font-medium px-8 py-4 rounded-full shadow-soft transition-all duration-300 hover:-translate-y-1">
+                                <span>Explorar Cardápio</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                                </svg>
+                            </a>
+                            <button onclick="openDrawer()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/85 hover:bg-petal/70 text-chocolate border border-raspberry/25 font-medium px-8 py-4 rounded-full transition-all duration-300 hover:-translate-y-1">
+                                <span>Agendar Encomenda</span>
+                                <svg class="w-4 h-4 text-raspberry" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="hero-stagger mt-10 pt-6 border-t border-chocolate/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-chocolate-soft">
+                            <div class="flex items-center gap-2">
+                                <span class="text-gold text-base">★★★★★</span>
+                                <span class="font-medium text-chocolate">5.0</span>
+                                <span>em encomendas</span>
+                            </div>
+                            <div class="w-1 h-1 rounded-full bg-chocolate/25 hidden sm:block"></div>
+                            <div>Clique em qualquer doce para ver como é feito ✨</div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Visual com Badges e Ursinho Fofinho -->
+                    <div class="lg:col-span-6 relative flex justify-center">
+                        <div class="hero-visual relative w-full max-w-md lg:max-w-lg">
+                            <div class="absolute -inset-3 rounded-[2.5rem] border border-gold/30 rotate-2 pointer-events-none"></div>
+                            
+                            <div class="relative rounded-[2.2rem] overflow-hidden shadow-2xl aspect-[4/5] bg-petal/40">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=85" 
+                                    alt="Bolo artesanal decorado com frutas vermelhas da confeitaria Encanto do Ursinho"
+                                    onerror="this.src='https://placehold.co/800x1000/FCE8EE/3D231D?text=Encanto+do+Ursinho'"
+                                    class="w-full h-full object-cover scale-105 hover:scale-110 transition-transform duration-700"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-chocolate/35 via-transparent to-transparent"></div>
+                            </div>
+
+                            <!-- Badge Flutuante 1 com Ursinho Fofinho -->
+                            <div class="floating-badge-1 glass-card absolute -top-4 -left-2 sm:-left-6 px-4 py-3 rounded-2xl shadow-soft flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-petal flex items-center justify-center shrink-0">
+                                    <svg class="w-8 h-8" viewBox="0 0 80 80" fill="none">
+                                        <circle cx="22" cy="24" r="9.5" fill="#D4A373"/>
+                                        <circle cx="22" cy="24" r="5" fill="#FCE8EE"/>
+                                        <circle cx="58" cy="24" r="9.5" fill="#D4A373"/>
+                                        <circle cx="58" cy="24" r="5" fill="#FCE8EE"/>
+                                        <ellipse cx="40" cy="44" rx="23" ry="20" fill="#DDB085"/>
+                                        <ellipse cx="40" cy="49" rx="8.5" ry="6.5" fill="#FDF8F5"/>
+                                        <ellipse cx="40" cy="46.5" rx="3" ry="2" fill="#3D231D"/>
+                                        <circle cx="32" cy="41" r="2.5" fill="#3D231D"/>
+                                        <circle cx="48" cy="41" r="2.5" fill="#3D231D"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-chocolate">Vagas semanais limitadas</p>
+                                    <p class="text-[11px] text-chocolate-soft">Garanta sua data especial</p>
+                                </div>
+                            </div>
+
+                            <!-- Badge Flutuante 2 com Flor -->
+                            <div class="floating-badge-2 glass-card absolute -bottom-5 -right-2 sm:-right-6 px-4 py-3 rounded-2xl shadow-soft flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-sage-light flex items-center justify-center text-sage text-lg">
+                                    🌸
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-chocolate">Feito sob encomenda</p>
+                                    <p class="text-[11px] text-chocolate-soft">Frescor e carinho em cada detalhe</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. MARQUEE CONTÍNUO INFINITO COM URSINHOS, FLORES E BORBOLETAS -->
+        <section class="py-4 bg-chocolate text-vanilla overflow-hidden border-y border-gold/25">
+            <div class="flex whitespace-nowrap" id="marquee-track">
+                <div class="marquee-content flex items-center gap-8 pr-8 text-sm sm:text-base tracking-wide font-light">
+                    <span class="flex items-center gap-2.5">🧸 Produção 100% Artesanal</span>
+                    <span class="flex items-center gap-2.5">🌸 Ingredientes Nobres & Selecionados</span>
+                    <span class="flex items-center gap-2.5">🦋 Bolos Personalizados para Festas</span>
+                    <span class="flex items-center gap-2.5">🧸 Doces Finos que Derretem na Boca</span>
+                    <span class="flex items-center gap-2.5">🌸 Embalagens Encantadoras para Presente</span>
+                    <span class="flex items-center gap-2.5">🦋 Agendamento Rápido pelo WhatsApp</span>
+                </div>
+                <div class="marquee-content flex items-center gap-8 pr-8 text-sm sm:text-base tracking-wide font-light" aria-hidden="true">
+                    <span class="flex items-center gap-2.5">🧸 Produção 100% Artesanal</span>
+                    <span class="flex items-center gap-2.5">🌸 Ingredientes Nobres & Selecionados</span>
+                    <span class="flex items-center gap-2.5">🦋 Bolos Personalizados para Festas</span>
+                    <span class="flex items-center gap-2.5">🧸 Doces Finos que Derretem na Boca</span>
+                    <span class="flex items-center gap-2.5">🌸 Embalagens Encantadoras para Presente</span>
+                    <span class="flex items-center gap-2.5">🦋 Agendamento Rápido pelo WhatsApp</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CARDÁPIO INTERATIVO (8 DOCES + MODAL "COMO É FEITO") -->
+        <section id="cardapio" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-raspberry">Nosso Jardim de Sabores</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-chocolate mt-2 mb-4">
+                        Venham conferir o nosso <span class="italic text-raspberry font-normal">cardápio</span>
+                    </h2>
+                    <p class="text-chocolate-soft text-base sm:text-lg">
+                        Clique em qualquer doce para descobrir <strong class="text-chocolate">como ele é feito</strong> artesanalmente, ou clique em <strong class="text-raspberry">+ Adicionar</strong> para montar sua encomenda.
+                    </p>
+                </div>
+
+                <!-- Filtros por Categoria -->
+                <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-10 reveal-up">
+                    <button data-category="todos" class="filter-btn active shrink-0 px-5 py-2.5 rounded-full text-sm font-medium bg-chocolate text-white shadow-soft transition-all">
+                        Todos (8)
+                    </button>
+                    <button data-category="bolos" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium bg-white/80 text-chocolate-soft hover:bg-petal/70 border border-chocolate/10 transition-all">
+                        Bolos
+                    </button>
+                    <button data-category="doces" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium bg-white/80 text-chocolate-soft hover:bg-petal/70 border border-chocolate/10 transition-all">
+                        Doces Finos
+                    </button>
+                    <button data-category="tortas" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium bg-white/80 text-chocolate-soft hover:bg-petal/70 border border-chocolate/10 transition-all">
+                        Tortas
+                    </button>
+                    <button data-category="caixas" class="filter-btn shrink-0 px-5 py-2.5 rounded-full text-sm font-medium bg-white/80 text-chocolate-soft hover:bg-petal/70 border border-chocolate/10 transition-all">
+                        Caixas Presente
+                    </button>
+                </div>
+
+                <!-- Grid dos 8 Doces (Renderizado via JS) -->
+                <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Cards inseridos dinamicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SOBRE O ENCANTO DO URSINHO (Vitória Valentim + Ursinhos & Borboletas Parallax) -->
+        <section id="sobre" class="py-20 lg:py-28 relative overflow-hidden bg-gradient-to-b from-petal/40 via-vanilla to-vanilla">
+            <!-- Borboleta Decorativa Parallax -->
+            <svg class="parallax-butterfly hidden lg:block absolute top-16 right-12 w-24 h-24 text-raspberry/30 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M32 32C26 18 10 12 8 24C6 34 18 38 28 35C20 40 14 52 24 54C30 55 32 44 32 36Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M32 32C38 18 54 12 56 24C58 34 46 38 36 35C44 40 50 52 40 54C34 55 32 44 32 36Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+
+            <!-- Ursinho Fofinho Parallax -->
+            <svg class="parallax-bear hidden lg:block absolute bottom-12 left-10 w-20 h-20 opacity-80 pointer-events-none" viewBox="0 0 80 80" fill="none">
+                <circle cx="22" cy="24" r="9.5" fill="#D4A373"/>
+                <circle cx="22" cy="24" r="5" fill="#FCE8EE"/>
+                <circle cx="58" cy="24" r="9.5" fill="#D4A373"/>
+                <circle cx="58" cy="24" r="5" fill="#FCE8EE"/>
+                <ellipse cx="40" cy="44" rx="23" ry="20" fill="#DDB085"/>
+                <ellipse cx="25" cy="48" rx="4" ry="2.5" fill="#F29CB0" fill-opacity="0.7"/>
+                <ellipse cx="55" cy="48" rx="4" ry="2.5" fill="#F29CB0" fill-opacity="0.7"/>
+                <ellipse cx="40" cy="49" rx="8.5" ry="6.5" fill="#FDF8F5"/>
+                <ellipse cx="40" cy="46.5" rx="3" ry="2" fill="#3D231D"/>
+                <path d="M37 51C38.5 52.5 41.5 52.5 43 51" stroke="#3D231D" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="32" cy="41" r="2.4" fill="#3D231D"/>
+                <circle cx="48" cy="41" r="2.4" fill="#3D231D"/>
+            </svg>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Composição Editorial / Imagem -->
+                    <div class="lg:col-span-5 reveal-up">
+                        <div class="relative max-w-md mx-auto">
+                            <div class="absolute -inset-4 bg-sage-light/80 rounded-[2.5rem] -rotate-3"></div>
+                            <div class="relative rounded-[2rem] overflow-hidden shadow-xl aspect-[4/5] bg-white">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=85" 
+                                    alt="Vitória Valentim - Encanto do Ursinho"
+                                    onerror="this.src='https://placehold.co/800x1000/EBF2EC/3D231D?text=Vitoria+Valentim'"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute bottom-4 left-4 right-4 glass-card p-4 rounded-2xl flex items-center justify-between">
+                                    <div>
+                                        <p class="font-serif italic text-xl text-chocolate font-semibold">Vitória Valentim</p>
+                                        <p class="text-xs text-sage font-medium uppercase tracking-wider">Fundadora & Confeiteira</p>
+                                    </div>
+                                    <span class="text-2xl">🦋</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- História Real & Selos Interativos -->
+                    <div class="lg:col-span-7 reveal-up">
+                        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sage">Sobre o Encanto do Ursinho</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-chocolate mt-2 mb-6 leading-tight">
+                            Um sonho nascido entre <span class="italic text-raspberry font-normal">flores, borboletas</span> e amor pela confeitaria
+                        </h2>
+
+                        <blockquote class="relative glass-card p-6 sm:p-8 rounded-3xl shadow-soft border-l-4 border-l-raspberry mb-8">
+                            <svg class="w-10 h-10 text-petal absolute top-4 right-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                            </svg>
+                            <p class="font-serif italic text-2xl sm:text-[1.6rem] text-chocolate leading-relaxed relative z-10">
+                                “Olá, sou Vitória Valentim, tenho 24 anos. Montei o ENCANTO DO URSINHO de um sonho que tive de um lugar encantado cheio de doçura, flores e carinho; o gosto pela confeitaria veio de uma época mais complicada da minha vida, e isso me fez apaixonar por doces e construir o Encanto do Ursinho.”
+                            </p>
+                        </blockquote>
+
+                        <p class="text-chocolate-soft leading-relaxed mb-8">
+                            Hoje, cada encomenda que sai da nossa cozinha carrega essa mesma transformação: transformar ingredientes selecionados em afeto, delicadeza e memórias doces para celebrar a vida ao lado de quem você ama.
+                        </p>
+
+                        <!-- Selos com reação no hover -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div class="seal-card p-4 rounded-2xl bg-white/80 border border-chocolate/10 shadow-sm hover:-translate-y-1 hover:border-raspberry/40 transition-all duration-300 cursor-default group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <p class="font-serif text-2xl font-semibold text-raspberry">100%</p>
+                                    <span class="text-lg transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">🧸</span>
+                                </div>
+                                <p class="text-xs text-chocolate-soft">Receitas artesanais</p>
+                            </div>
+                            <div class="seal-card p-4 rounded-2xl bg-white/80 border border-chocolate/10 shadow-sm hover:-translate-y-1 hover:border-sage/40 transition-all duration-300 cursor-default group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <p class="font-serif text-2xl font-semibold text-sage">Sob Medida</p>
+                                    <span class="text-lg transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12">🌸</span>
+                                </div>
+                                <p class="text-xs text-chocolate-soft">Feito para sua data</p>
+                            </div>
+                            <div class="seal-card p-4 rounded-2xl bg-white/80 border border-chocolate/10 shadow-sm hover:-translate-y-1 hover:border-gold/50 transition-all duration-300 cursor-default col-span-2 sm:col-span-1 group">
+                                <div class="flex items-center justify-between mb-1">
+                                    <p class="font-serif text-2xl font-semibold text-gold">Com Alma</p>
+                                    <span class="text-lg transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12">🦋</span>
+                                </div>
+                                <p class="text-xs text-chocolate-soft">Acabamento floral</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. COMO AGENDAR (3 Passos Simples) -->
+        <section id="como-funciona" class="py-20 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-raspberry">Simples & Rápido</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-chocolate mt-2 mb-3">
+                        Como <span class="italic text-raspberry font-normal">agendar</span> seus doces
+                    </h2>
+                    <p class="text-chocolate-soft">Em poucos cliques você monta sua seleção e garante sua vaga na nossa agenda semanal.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Passo 1 -->
+                    <div class="reveal-up glass-card p-8 rounded-3xl shadow-soft text-center relative group hover:-translate-y-1.5 transition-all duration-300">
+                        <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-petal text-raspberry font-serif text-2xl font-bold flex items-center justify-center group-hover:scale-110 transition-transform">
+                            01
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-chocolate mb-2.5">Escolha suas delícias</h3>
+                        <p class="text-sm text-chocolate-soft leading-relaxed">
+                            Navegue pelo cardápio e clique em <strong>+ Adicionar</strong> nos bolos, doces finos, tortas ou caixas presente que mais te encantarem.
+                        </p>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="reveal-up glass-card p-8 rounded-3xl shadow-soft text-center relative group hover:-translate-y-1.5 transition-all duration-300">
+                        <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-sage-light text-sage font-serif text-2xl font-bold flex items-center justify-center group-hover:scale-110 transition-transform">
+                            02
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-chocolate mb-2.5">Selecione data e detalhes</h3>
+                        <p class="text-sm text-chocolate-soft leading-relaxed">
+                            Abra sua sacola de agendamento, informe a data desejada, período, ocasião e qualquer personalização especial.
+                        </p>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="reveal-up glass-card p-8 rounded-3xl shadow-soft text-center relative group hover:-translate-y-1.5 transition-all duration-300">
+                        <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-gold/15 text-gold font-serif text-2xl font-bold flex items-center justify-center group-hover:scale-110 transition-transform">
+                            03
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-chocolate mb-2.5">Confirme pelo WhatsApp</h3>
+                        <p class="text-sm text-chocolate-soft leading-relaxed">
+                            Seu pedido já chega montadinho no nosso WhatsApp para confirmarmos a disponibilidade e prepararmos tudo com carinho.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DEPOIMENTOS -->
+        <section class="py-20 bg-petal/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sage">Quem já provou</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-chocolate mt-2">
+                        Carinho em cada <span class="italic text-raspberry font-normal">mordida</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <!-- Depoimento 1 -->
+                    <div class="reveal-up glass-card p-7 rounded-3xl shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="text-gold text-sm tracking-widest mb-3">★★★★★</div>
+                            <p class="text-chocolate-soft text-sm leading-relaxed italic mb-6">
+                                "O bolo de frutas vermelhas foi o centro das atenções do meu aniversário! Massa super fofinha, recheio equilibrado e a decoração floral parecia saída de um conto de fadas."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-chocolate/10">
+                            <div class="w-10 h-10 rounded-full bg-petal text-raspberry font-serif font-bold flex items-center justify-center">MC</div>
+                            <div>
+                                <p class="text-sm font-semibold text-chocolate">Mariana Costa</p>
+                                <p class="text-xs text-chocolate-soft">Encomenda de Aniversário</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 2 -->
+                    <div class="reveal-up glass-card p-7 rounded-3xl shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="text-gold text-sm tracking-widest mb-3">★★★★★</div>
+                            <p class="text-chocolate-soft text-sm leading-relaxed italic mb-6">
+                                "Encomendei a caixa presente de brigadeiros gourmet e macarons para minha mãe e ela se emocionou. O cuidado com a embalagem e o sabor impecável fazem toda a diferença."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-chocolate/10">
+                            <div class="w-10 h-10 rounded-full bg-sage-light text-sage font-serif font-bold flex items-center justify-center">LA</div>
+                            <div>
+                                <p class="text-sm font-semibold text-chocolate">Lucas Almeida</p>
+                                <p class="text-xs text-chocolate-soft">Caixa Presente</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 3 -->
+                    <div class="reveal-up glass-card p-7 rounded-3xl shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="text-gold text-sm tracking-widest mb-3">★★★★★</div>
+                            <p class="text-chocolate-soft text-sm leading-relaxed italic mb-6">
+                                "A Vitória tem mãos de fada! A torta de pistache com framboesa é surreal de boa. Atendimento super atencioso e pontualidade na entrega. Já virou nossa confeitaria favorita!"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-chocolate/10">
+                            <div class="w-10 h-10 rounded-full bg-gold/20 text-gold font-serif font-bold flex items-center justify-center">BF</div>
+                            <div>
+                                <p class="text-sm font-semibold text-chocolate">Beatriz Ferreira</p>
+                                <p class="text-xs text-chocolate-soft">Cliente Fiel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CTA FINAL PERSUASIVO -->
+        <section id="contato" class="py-20 lg:py-28">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal-up relative rounded-[2.5rem] bg-chocolate text-vanilla p-10 sm:p-14 lg:p-16 overflow-hidden text-center shadow-2xl">
+                    <!-- Brilho decorativo -->
+                    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-raspberry/25 blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-gold/20 blur-3xl pointer-events-none"></div>
+
+                    <span class="relative z-10 inline-block text-xs font-semibold uppercase tracking-[0.28em] text-gold mb-3">
+                        Agenda Aberta
+                    </span>
+                    <h2 class="relative z-10 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight mb-5">
+                        Pronto para adoçar o seu <span class="italic text-petal font-normal">próximo momento?</span>
+                    </h2>
+                    <p class="relative z-10 text-vanilla/80 max-w-xl mx-auto text-base sm:text-lg mb-8">
+                        Nossa produção é artesanal e as vagas semanais são limitadas. Monte sua encomenda agora mesmo e garanta sua data.
+                    </p>
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button onclick="openDrawer()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-raspberry hover:bg-raspberry-dark text-white font-medium px-8 py-4 rounded-full shadow-glow transition-all duration-300 hover:-translate-y-1">
+                            <span>Abrir Meu Agendamento</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                        <a href="#cardapio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium px-8 py-4 rounded-full transition-all">
+                            Ver Cardápio Completo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. RODAPÉ COMPLETO -->
+    <footer class="bg-vanilla border-t border-chocolate/10 pt-16 pb-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-chocolate/10">
+                <!-- Marca -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img
+                            src="./img/image.png"
+                            alt="Logo Encanto do Ursinho"
+                            onerror="this.src='https://placehold.co/100x100/E8C9AE/3D231D?text=EU'"
+                            class="w-12 h-12 rounded-full object-cover border border-gold/40 shadow-sm bg-[#E8C9AE]"
+                        >
+                        <span class="font-serif text-2xl italic font-semibold text-chocolate">Encanto do Ursinho</span>
+                    </div>
+                    <p class="text-sm text-chocolate-soft leading-relaxed max-w-sm mb-4">
+                        Alta confeitaria artesanal inspirada em um mundo encantado. Bolos, doces finos e tortas criados com carinho por Vitória Valentim.
+                    </p>
+                    <div class="inline-flex items-center gap-2 text-xs font-medium text-sage bg-sage-light px-3.5 py-2 rounded-full">
+                        <span>🌸</span> Encomendas com antecedência mínima recomendada de 48h
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="md:col-span-3">
+                    <h4 class="font-serif text-xl font-semibold text-chocolate mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-sm text-chocolate-soft">
+                        <li><a href="#inicio" class="hover:text-raspberry transition-colors">Início</a></li>
+                        <li><a href="#cardapio" class="hover:text-raspberry transition-colors">Cardápio</a></li>
+                        <li><a href="#sobre" class="hover:text-raspberry transition-colors">Sobre Nós</a></li>
+                        <li><a href="#como-funciona" class="hover:text-raspberry transition-colors">Como Funciona</a></li>
+                    </ul>
+                </div>
+
+                <!-- Redes e Atendimento -->
+                <div class="md:col-span-4">
+                    <h4 class="font-serif text-xl font-semibold text-chocolate mb-4">Atendimento & Redes</h4>
+                    <p class="text-sm text-chocolate-soft mb-4">
+                        Segunda a Sábado — 09h às 19h<br>
+                        Retirada e entrega sob agendamento.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-petal/70 hover:bg-raspberry text-raspberry hover:text-white flex items-center justify-center transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <button onclick="openDrawer()" aria-label="Agendar pelo WhatsApp" class="inline-flex items-center gap-2 px-4 h-10 rounded-full bg-sage-light hover:bg-sage text-sage hover:text-white text-xs font-semibold transition-colors">
+                            <span>Agendar Encomenda</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-chocolate-soft">
+                <p>© <span id="current-year"></span> Encanto do Ursinho. Todos os direitos reservados.</p>
+                <p>Feito com doçura e delicadeza 🧸</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOLINHA FLUTUANTE EXCLUSIVA DO WHATSAPP (ÚNICO ELEMENTO NO CANTO) -->
+    <a id="whatsapp-float-btn" href="https://wa.me/5511983817404?text=Ol%C3%A1%20Vit%C3%B3ria!%20Vim%20pelo%20site%20da%20Encanto%20do%20Ursinho%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20doces%20%F0%9F%A7%B8" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp" class="group fixed bottom-6 right-6 z-40 flex items-center">
+        <span class="mr-3 px-3.5 py-2 rounded-full bg-chocolate text-vanilla text-xs font-medium shadow-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap">
+            Falar no WhatsApp
+        </span>
+        <span class="relative w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.461 3.477 1.336 4.992L2 22l5.18-1.359a9.93 9.93 0 004.851 1.266h.004c5.512 0 9.965-4.453 9.965-9.969 0-2.664-1.039-5.168-2.922-7.051A9.914 9.914 0 0012.031 2zm5.82 14.129c-.246.691-1.434 1.32-1.988 1.402-.512.074-1.176.105-1.895-.125-.438-.141-.996-.324-1.711-.633-3.012-1.301-4.977-4.34-5.125-4.539-.148-.199-1.223-1.629-1.223-3.105 0-1.477.773-2.203 1.047-2.504.273-.301.598-.375.797-.375.199 0 .398.004.574.012.184.008.43-.07.672.512.246.594.844 2.055.918 2.203.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.301.777 1.281 1.668 2.074 1.145 1.02 2.109 1.336 2.41 1.484.301.148.477.125.652-.074.176-.199.75-.875.949-1.176.199-.301.398-.25.672-.148.273.098 1.742.82 2.039.969.301.148.5.223.574.348.074.125.074.723-.172 1.414z"/>
+            </svg>
+        </span>
+    </a>
+
+    <!-- TOAST DE FEEDBACK -->
+    <div id="toast" class="fixed bottom-24 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-chocolate text-vanilla px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
+            <span class="text-gold">✦</span>
+            <span id="toast-message">Item adicionado à sacola!</span>
+        </div>
+    </div>
+
+    <!-- MODAL "COMO É FEITO" DO DOCE -->
+    <div id="sweet-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-chocolate/55 backdrop-blur-sm" onclick="if(event.target === this) closeSweetModal()">
+        <div id="sweet-modal-card" class="bg-vanilla max-w-2xl w-full rounded-[2rem] overflow-hidden shadow-2xl border border-white/60 max-h-[90vh] flex flex-col">
+            <!-- Imagem de Capa -->
+            <div class="relative h-56 sm:h-64 shrink-0 bg-petal/40">
+                <img id="modal-sweet-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-chocolate/60 via-transparent to-transparent"></div>
+                <button onclick="closeSweetModal()" aria-label="Fechar detalhes" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-chocolate flex items-center justify-center shadow-md transition-transform hover:scale-105">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6 text-white">
+                    <span id="modal-sweet-cat" class="inline-block text-[11px] font-semibold uppercase tracking-widest bg-raspberry/90 px-3 py-1 rounded-full mb-2"></span>
+                    <h3 id="modal-sweet-title" class="font-serif text-3xl sm:text-4xl font-semibold leading-tight"></h3>
+                </div>
+            </div>
+
+            <!-- Conteúdo Rolável -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- Metadados rápidos -->
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3 rounded-2xl bg-petal/50 border border-raspberry/15">
+                        <span class="block text-[10px] uppercase tracking-wider text-chocolate-soft">Valor</span>
+                        <span id="modal-sweet-price" class="font-serif text-xl font-bold text-chocolate"></span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-sage-light/70 border border-sage/15">
+                        <span class="block text-[10px] uppercase tracking-wider text-chocolate-soft">Preparo</span>
+                        <span id="modal-sweet-time" class="text-xs sm:text-sm font-semibold text-sage"></span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-gold/15 border border-gold/20">
+                        <span class="block text-[10px] uppercase tracking-wider text-chocolate-soft">Rendimento</span>
+                        <span id="modal-sweet-yield" class="text-xs sm:text-sm font-semibold text-chocolate"></span>
+                    </div>
+                </div>
+
+                <!-- Processo Artesanal Passo a Passo -->
+                <div>
+                    <h4 class="font-serif text-2xl font-semibold text-chocolate mb-3 flex items-center gap-2">
+                        <span>✨</span> Como é feito no Encanto do Ursinho
+                    </h4>
+                    <ol id="modal-sweet-steps" class="space-y-2.5 text-sm text-chocolate-soft"></ol>
+                </div>
+
+                <!-- Ingredientes Selecionados -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-sage mb-2.5">Ingredientes Selecionados</h4>
+                    <div id="modal-sweet-ingredients" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Botão Adicionar à Sacola -->
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button id="modal-add-btn" class="flex-1 inline-flex items-center justify-center gap-2 bg-raspberry hover:bg-raspberry-dark text-white font-semibold py-3.5 px-6 rounded-full shadow-glow transition-all duration-300">
+                        <span>+ Adicionar à Sacola de Agendamento</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER LATERAL DE AGENDAMENTO -->
+    <div id="booking-overlay" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-chocolate/45 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+    
+    <aside id="booking-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-vanilla shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 border-b border-chocolate/10 flex items-center justify-between bg-white/60">
+            <div>
+                <h3 class="font-serif text-2xl font-semibold text-chocolate">Seu Agendamento</h3>
+                <p class="text-xs text-chocolate-soft">Revise seus doces e escolha a melhor data</p>
+            </div>
+            <button onclick="closeDrawer()" aria-label="Fechar" class="p-2 rounded-full hover:bg-petal/70 text-chocolate transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-sage">Doces Selecionados</h4>
+                    <span id="drawer-items-label" class="text-xs text-chocolate-soft">0 itens</span>
+                </div>
+                <div id="cart-items-container" class="space-y-3"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-petal/50 border border-raspberry/15 flex items-center justify-between">
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-chocolate-soft font-medium">Subtotal Estimado</p>
+                    <p class="text-[11px] text-chocolate-soft">Sujeito a confirmação de personalizações</p>
+                </div>
+                <span id="cart-total" class="font-serif text-2xl font-bold text-chocolate">R$ 0,00</span>
+            </div>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-sage pt-2 border-t border-chocolate/10">Dados da Encomenda</h4>
+
+                <div>
+                    <label for="client-name" class="block text-xs font-medium text-chocolate mb-1.5">Seu Nome *</label>
+                    <input type="text" id="client-name" required placeholder="Como podemos te chamar?" class="w-full px-4 py-2.5 rounded-xl bg-white border border-chocolate/15 text-sm text-chocolate focus:outline-none focus:border-raspberry focus:ring-2 focus:ring-raspberry/20">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="booking-date" class="block text-xs font-medium text-chocolate mb-1.5">Data Desejada *</label>
+                        <input type="date" id="booking-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-chocolate/15 text-sm text-chocolate focus:outline-none focus:border-raspberry focus:ring-2 focus:ring-raspberry/20">
+                    </div>
+                    <div>
+                        <label for="booking-period" class="block text-xs font-medium text-chocolate mb-1.5">Período *</label>
+                        <select id="booking-period" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-chocolate/15 text-sm text-chocolate focus:outline-none focus:border-raspberry focus:ring-2 focus:ring-raspberry/20">
+                            <option value="Manhã">Manhã</option>
+                            <option value="Tarde" selected>Tarde</option>
+                            <option value="Noite">Noite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="booking-occasion" class="block text-xs font-medium text-chocolate mb-1.5">Ocasião</label>
+                    <select id="booking-occasion" class="w-full px-4 py-2.5 rounded-xl bg-white border border-chocolate/15 text-sm text-chocolate focus:outline-none focus:border-raspberry focus:ring-2 focus:ring-raspberry/20">
+                        <option value="Aniversário">Aniversário</option>
+                        <option value="Presente Especial">Presente Especial</option>
+                        <option value="Evento / Celebração">Evento / Celebração</option>
+                        <option value="Desejo de Doce">Desejo de Doce</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="booking-notes" class="block text-xs font-medium text-chocolate mb-1.5">Observações / Personalização</label>
+                    <textarea id="booking-notes" rows="3" placeholder="Ex: cores da decoração, mensagem no cartão, restrições..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-chocolate/15 text-sm text-chocolate focus:outline-none focus:border-raspberry focus:ring-2 focus:ring-raspberry/20 resize-none"></textarea>
+                </div>
+
+                <p id="form-error" class="hidden text-xs text-raspberry font-medium bg-petal/70 px-3 py-2 rounded-lg"></p>
+
+                <button type="submit" class="w-full flex items-center justify-center gap-2.5 bg-raspberry hover:bg-raspberry-dark text-white font-semibold py-3.5 px-6 rounded-full shadow-glow transition-all duration-300 hover:-translate-y-0.5">
+                    <span>Enviar Agendamento no WhatsApp</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- SCRIPTS: 8 Doces, Modal "Como é feito", Carrinho, WhatsApp e GSAP -->
+    <script>
+        const WHATSAPP_NUMBER = '5511983817404';
+
+        // Catálogo com 8 Doces Artesanais + Detalhes "Como é feito"
+        const products = [
+            {
+                id: 1,
+                name: "Bolo Encanto de Frutas Vermelhas",
+                category: "bolos",
+                categoryLabel: "Bolos",
+                price: 165.00,
+                badge: "Mais Pedido",
+                time: "24h de descanso",
+                yield: "15 a 18 fatias",
+                description: "Massa amanteigada de baunilha, creme de ninho e geleia artesanal de frutas vermelhas.",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Assamos a massa amanteigada de baunilha em temperatura controlada para ficar ultra macia.",
+                    "Preparamos a geleia artesanal reduzindo morangos, amoras e framboesas frescas em fogo baixo.",
+                    "Montamos em camadas generosas com creme aveludado de leite Ninho e descansamos por 12h na geladeira.",
+                    "Finalizamos com espatulado delicado, frutas frescas selecionadas e toque floral."
+                ],
+                ingredients: ["Baunilha natural", "Morangos frescos", "Framboesas", "Leite Ninho", "Manteiga extra"]
+            },
+            {
+                id: 2,
+                name: "Bolo Belga & Morangos Frescos",
+                category: "bolos",
+                categoryLabel: "Bolos",
+                price: 175.00,
+                badge: "Queridinho",
+                time: "24h de descanso",
+                yield: "15 a 18 fatias",
+                description: "Massa intensa de cacau 50%, brigadeiro de chocolate belga e morangos selecionados.",
+                image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "A massa é feita com cacau 50% peneirado, garantindo umidade e sabor profundo sem ser enjoativo.",
+                    "O recheio é um brigadeiro cremoso cozido lentamente com chocolate belga ao leite.",
+                    "Intercalamos com morangos frescos cortados na hora para equilibrar a doçura.",
+                    "Decoramos com ganache brilhante e raspas nobres de chocolate."
+                ],
+                ingredients: ["Chocolate Belga", "Cacau 50%", "Morangos frescos", "Creme de leite fresco"]
+            },
+            {
+                id: 3,
+                name: "Caixa Encanto (12 Brigadeiros)",
+                category: "doces",
+                categoryLabel: "Doces Finos",
+                price: 58.00,
+                badge: "Mais Pedido",
+                time: "Feito no dia",
+                yield: "12 unidades",
+                description: "Seleção gourmet de pistache, belga ao leite, ninho com Nutella e framboesa.",
+                image: "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Cada sabor é cozido em panela de fundo grosso até atingir o ponto cremoso perfeito.",
+                    "A massa descansa naturalmente para ganhar estrutura sem perder a maciez ao morder.",
+                    "Boleamos um a um manualmente e passamos em confeitos nobres e pistache triturado.",
+                    "Acomodamos em forminhas delicadas dentro da nossa caixa exclusiva."
+                ],
+                ingredients: ["Chocolate Belga", "Pistache torrado", "Nutella", "Framboesa liofilizada"]
+            },
+            {
+                id: 4,
+                name: "Macarons Florais (8 un.)",
+                category: "doces",
+                categoryLabel: "Doces Finos",
+                price: 68.00,
+                badge: "Exclusivo",
+                time: "18h de maturação",
+                yield: "8 unidades",
+                description: "Casquinha de farinha de amêndoas com ganaches de rosas, frutas vermelhas e pistache.",
+                image: "https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Peneiramos farinha de amêndoas fina com açúcar de confeiteiro para uma casquinha lisa.",
+                    "Batemos o merengue francês no ponto exato e fazemos a macaronage com delicadeza.",
+                    "Após assar, recheamos com ganaches aromáticas de chocolate branco e frutas.",
+                    "Maturamos por 18 horas para a casquinha ficar crocante por fora e macia por dentro."
+                ],
+                ingredients: ["Farinha de amêndoas", "Chocolate branco", "Água de rosas", "Pistache puro"]
+            },
+            {
+                id: 5,
+                name: "Torta Pistache & Framboesa",
+                category: "tortas",
+                categoryLabel: "Tortas",
+                price: 145.00,
+                badge: "Queridinho",
+                time: "12h de geladeira",
+                yield: "10 a 12 fatias",
+                description: "Base crocante sablée, creme aveludado de pistache puro e coulís de framboesa.",
+                image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Preparamos a massa pâte sablée amanteigada e assamos até ficar dourada e crocante.",
+                    "Batemos um creme leve de pasta 100% pistache artesanal com chocolate branco.",
+                    "Cobrimos com coulís brilhante de framboesas frescas para um toque cítrico perfeito.",
+                    "Finalizamos com pistaches inteiros torrados e pétalas delicadas."
+                ],
+                ingredients: ["Pasta 100% Pistache", "Framboesas frescas", "Manteiga francesa", "Chocolate branco"]
+            },
+            {
+                id: 6,
+                name: "Torta Banoffee do Ursinho",
+                category: "tortas",
+                categoryLabel: "Tortas",
+                price: 130.00,
+                badge: "Clássico",
+                time: "8h de geladeira",
+                yield: "10 a 12 fatias",
+                description: "Base de biscoito amanteigado, doce de leite cremoso, bananas frescas e chantilly de baunilha.",
+                image: "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Trituramos biscoito amanteigado artesanal com um toque de canela para a base.",
+                    "Cobrimos com uma camada generosa de doce de leite cozido no ponto cremoso.",
+                    "Distribuímos rodelas de banana nanica fresquinha por toda a torta.",
+                    "Coroamos com chantilly fresco de nata batido com fava de baunilha."
+                ],
+                ingredients: ["Doce de leite artesanal", "Banana fresca", "Nata fresca", "Fava de baunilha"]
+            },
+            {
+                id: 7,
+                name: "Caixa Presente Encanto do Ursinho",
+                category: "caixas",
+                categoryLabel: "Caixas Presente",
+                price: 120.00,
+                badge: "Ideal p/ Presente",
+                time: "Sob encomenda",
+                yield: "1 Bento + 6 doces",
+                description: "Mini bolo bento personalizado + 6 brigadeiros gourmet + cartão floral escrito à mão.",
+                image: "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Montamos um mini bolo bento com o sabor e a frase personalizada que você escolher.",
+                    "Selecionamos 6 brigadeiros gourmet fresquinhos para acompanhar na caixa.",
+                    "Escrevemos seu recado à mão em um cartão exclusivo da Encanto do Ursinho.",
+                    "Finalizamos com fita de cetim e embalagem presenteável encantadora."
+                ],
+                ingredients: ["Mini Bolo Bento", "6 Brigadeiros Gourmet", "Cartão artesanal", "Fita de cetim"]
+            },
+            {
+                id: 8,
+                name: "Caixa Degustação Encantada",
+                category: "caixas",
+                categoryLabel: "Caixas Presente",
+                price: 95.00,
+                badge: "Novidade",
+                time: "Feito no dia",
+                yield: "10 itens variados",
+                description: "4 macarons florais, 4 brigadeiros gourmet e 2 mini tortinhas artesanais em caixa luxo.",
+                image: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=80",
+                steps: [
+                    "Reunimos os maiores sucessos da Encanto do Ursinho em uma única experiência de degustação.",
+                    "Assamos mini tortinhas de limão siciliano e frutas vermelhas no mesmo dia.",
+                    "Combinamos com nossos macarons maturados e brigadeiros belgas.",
+                    "Embalada com papel seda perfumado e laço delicado, pronta para emocionar."
+                ],
+                ingredients: ["4 Macarons Florais", "4 Brigadeiros Belgas", "2 Mini Tortinhas", "Caixa Luxo"]
+            }
+        ];
+
+        let cart = [];
+
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // Renderiza o cardápio
+        function renderMenu(category = 'todos') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'todos' ? products : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => `
+                <article onclick="openSweetModal(${product.id})" class="menu-card cursor-pointer glass-card rounded-[1.8rem] overflow-hidden shadow-soft flex flex-col justify-between group hover:-translate-y-1.5 transition-all duration-300">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-petal/40">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                loading="lazy"
+                                onerror="this.src='https://placehold.co/800x600/FCE8EE/3D231D?text=${encodeURIComponent(product.name)}'"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            >
+                            ${product.badge ? `
+                                <span class="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur-md text-raspberry text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                            <span class="absolute bottom-3 right-3 bg-chocolate/75 backdrop-blur-sm text-vanilla text-[11px] font-medium px-2.5 py-1 rounded-full opacity-90 group-hover:bg-raspberry transition-colors">
+                                Ver como é feito ✨
+                            </span>
+                        </div>
+                        <div class="p-5 pb-3">
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-sage">${product.categoryLabel}</span>
+                            <h3 class="font-serif text-xl font-semibold text-chocolate mt-1 mb-1.5 leading-snug group-hover:text-raspberry transition-colors">${product.name}</h3>
+                            <p class="text-xs sm:text-sm text-chocolate-soft leading-relaxed line-clamp-2">${product.description}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] uppercase tracking-wider text-chocolate-soft">A partir de</span>
+                            <span class="font-serif text-xl font-bold text-chocolate">${formatCurrency(product.price)}</span>
+                        </div>
+                        <button 
+                            type="button"
+                            onclick="event.stopPropagation(); addToCart(${product.id}, this)" 
+                            class="inline-flex items-center gap-1 bg-chocolate hover:bg-raspberry text-white text-xs font-medium px-3.5 py-2 rounded-full transition-all duration-300 active:scale-95"
+                        >
+                            <span>+ Adicionar</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            gsap.fromTo('.menu-card', 
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+            );
+        }
+
+        // Filtros de categoria
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-chocolate', 'text-white', 'shadow-soft');
+                    b.classList.add('bg-white/80', 'text-chocolate-soft');
+                });
+                btn.classList.add('active', 'bg-chocolate', 'text-white', 'shadow-soft');
+                btn.classList.remove('bg-white/80', 'text-chocolate-soft');
+                renderMenu(btn.dataset.category);
+            });
+        });
+
+        // Modal "Como é feito"
+        function openSweetModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-sweet-img').src = product.image;
+            document.getElementById('modal-sweet-img').alt = product.name;
+            document.getElementById('modal-sweet-cat').textContent = product.categoryLabel;
+            document.getElementById('modal-sweet-title').textContent = product.name;
+            document.getElementById('modal-sweet-price').textContent = formatCurrency(product.price);
+            document.getElementById('modal-sweet-time').textContent = product.time;
+            document.getElementById('modal-sweet-yield').textContent = product.yield;
+
+            document.getElementById('modal-sweet-steps').innerHTML = product.steps.map((step, i) => `
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-petal text-raspberry text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                    <span class="leading-relaxed">${step}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-sweet-ingredients').innerHTML = product.ingredients.map(ing => `
+                <span class="px-3 py-1 rounded-full bg-white border border-chocolate/10 text-xs font-medium text-chocolate-soft">🌸 ${ing}</span>
+            `).join('');
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeSweetModal();
+            };
+
+            const modal = document.getElementById('sweet-modal');
+            const card = document.getElementById('sweet-modal-card');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            gsap.fromTo(card, { opacity: 0, scale: 0.92, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: 'power3.out' });
+        }
+
+        function closeSweetModal() {
+            const modal = document.getElementById('sweet-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Carrinho / Sacola
+        function addToCart(productId, btnElement) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" adicionado à sacola!`);
+
+            if (btnElement) {
+                const originalText = btnElement.innerHTML;
+                btnElement.innerHTML = '<span>✓ Adicionado</span>';
+                btnElement.classList.add('bg-sage');
+                setTimeout(() => {
+                    btnElement.innerHTML = originalText;
+                    btnElement.classList.remove('bg-sage');
+                }, 900);
+            }
+
+            gsap.fromTo('#nav-cart-count', { scale: 1.5 }, { scale: 1, duration: 0.35, ease: 'back.out(2)' });
+        }
+
+        function updateQuantity(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalValue = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            document.getElementById('nav-cart-count').textContent = totalItems;
+            document.getElementById('drawer-items-label').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'itens'}`;
+            document.getElementById('cart-total').textContent = formatCurrency(totalValue);
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-chocolate/15 bg-white/50">
+                        <p class="text-sm text-chocolate-soft mb-2">Sua sacola ainda está vazia.</p>
+                        <button onclick="closeDrawer()" class="text-xs font-semibold text-raspberry hover:underline">
+                            Explorar delícias do cardápio →
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-chocolate/10 shadow-sm">
+                    <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="text-sm font-semibold text-chocolate truncate">${item.name}</h5>
+                        <p class="text-xs text-raspberry font-medium">${formatCurrency(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-vanilla rounded-full border border-chocolate/10 p-1">
+                        <button type="button" onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full hover:bg-petal text-chocolate text-xs font-bold flex items-center justify-center">-</button>
+                        <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+                        <button type="button" onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full hover:bg-petal text-chocolate text-xs font-bold flex items-center justify-center">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Drawer, Menu Mobile e Toast
+       function getMinBookingDate() {
+    const tomorrow = new Date();
+    // Soma +1 dia (hoje não conta; se quiser 48h de antecedência, troque 1 por 2)
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const year = tomorrow.getFullYear();
+    const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    const day = String(tomorrow.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function updateMinBookingDate() {
+    const dateInput = document.getElementById('booking-date');
+    if (!dateInput) return;
+    const minDate = getMinBookingDate();
+    dateInput.setAttribute('min', minDate);
+    // Limpa o campo se a data antiga ficou bloqueada após virar o dia
+    if (dateInput.value && dateInput.value < minDate) {
+        dateInput.value = '';
+    }
+}
+
+
+function getMinBookingDate() {
+    const tomorrow = new Date();
+    // Soma +1 dia (hoje não conta; se quiser 48h de antecedência, troque 1 por 2)
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const year = tomorrow.getFullYear();
+    const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    const day = String(tomorrow.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function updateMinBookingDate() {
+    const dateInput = document.getElementById('booking-date');
+    if (!dateInput) return;
+    const minDate = getMinBookingDate();
+    dateInput.setAttribute('min', minDate);
+    if (dateInput.value && dateInput.value < minDate) {
+        dateInput.value = '';
+    }
+}
+
+function openDrawer() {
+    updateMinBookingDate();
+    const overlay = document.getElementById('booking-overlay');
+    const drawer = document.getElementById('booking-drawer');
+    if (!overlay || !drawer) return;
+    overlay.classList.remove('hidden');
+    setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+    }, 10);
+    document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+    const overlay = document.getElementById('booking-overlay');
+    const drawer = document.getElementById('booking-drawer');
+    if (!overlay || !drawer) return;
+    overlay.classList.add('opacity-0');
+    drawer.classList.add('translate-x-full');
+    setTimeout(() => {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+    }, 300);
+}
+
+// Bônus: permite fechar a sacola ou o modal apertando a tecla ESC
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeDrawer();
+        if (typeof closeSweetModal === 'function') closeSweetModal();
+    }
+});
+        // Envio do Agendamento para o WhatsApp
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            const errorEl = document.getElementById('form-error');
+            errorEl.classList.add('hidden');
+
+            if (cart.length === 0) {
+                errorEl.textContent = "Por favor, adicione pelo menos um doce do cardápio antes de enviar.";
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            const name = document.getElementById('client-name').value.trim();
+            const rawDate = document.getElementById('booking-date').value;
+            const period = document.getElementById('booking-period').value;
+            const occasion = document.getElementById('booking-occasion').value;
+            const notes = document.getElementById('booking-notes').value.trim();
+
+            const [year, month, day] = rawDate.split('-');
+            const formattedDate = `${day}/${month}/${year}`;
+            const totalValue = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const itemsList = cart.map(item => `• ${item.qty}x ${item.name} (${formatCurrency(item.price * item.qty)})`).join('\n');
+
+            const message = `🧸 *Novo Agendamento — Encanto do Ursinho* 🌸\n\n` +
+                `*Cliente:* ${name}\n` +
+                `*Data desejada:* ${formattedDate} (${period})\n` +
+                `*Ocasião:* ${occasion}\n\n` +
+                `*Doces escolhidos:*\n${itemsList}\n\n` +
+                `*Subtotal estimado:* ${formatCurrency(totalValue)}\n` +
+                (notes ? `*Observações:* ${notes}\n\n` : `\n`) +
+                `Gostaria de confirmar a disponibilidade para essa data! ✨`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+            closeDrawer();
+            showToast('Abrindo WhatsApp com seu agendamento! 🧸');
+
+            const minDate = getMinBookingDate();
+            if (!rawDate || rawDate < minDate) {
+            errorEl.textContent = "Os agendamentos são liberados a partir de amanhã. Por favor, escolha uma data válida.";
+            errorEl.classList.remove('hidden');
+            return;
+            }
+        }
+
+        // Digitação na Hero
+        const phrases = [
+            "Bolos que encantam à primeira vista",
+            "Doces finos feitos com alma",
+            "Agende sua encomenda personalizada"
+        ];
+        let phraseIndex = 0, charIndex = 0, isDeleting = false;
+
+        function typeEffect() {
+            const target = document.getElementById('typing-text');
+            if (!target) return;
+            const currentPhrase = phrases[phraseIndex];
+
+            target.textContent = isDeleting
+                ? currentPhrase.substring(0, charIndex - 1)
+                : currentPhrase.substring(0, charIndex + 1);
+            charIndex += isDeleting ? -1 : 1;
+
+            let speed = isDeleting ? 35 : 65;
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+
+        // Inicialização & GSAP
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            updateMinBookingDate();
+
+            renderMenu('todos');
+            updateCartUI();
+            typeEffect();
+
+            gsap.registerPlugin(ScrollTrigger);
+
+            // 1. Preloader com Logo Encanto do Ursinho + Entrada da Hero
+            const masterTl = gsap.timeline();
+            masterTl
+                .fromTo('#preloader-logo-wrap', { scale: 0.72, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.65, ease: 'back.out(1.7)' })
+                .to('#preloader-logo-wrap', { y: -6, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, '-=0.1')
+                .to('#preloader-title', { opacity: 1, duration: 0.45 }, '-=0.55')
+                .to('#preloader-sub', { opacity: 1, duration: 0.35 }, '-=0.35')
+                .to('#preloader', {
+                    opacity: 0,
+                    duration: 0.55,
+                    delay: 0.35,
+                    ease: 'power2.inOut',
+                    onComplete: () => {
+                        document.getElementById('preloader').style.display = 'none';
+                    }
+                })
+                .fromTo('.hero-stagger',
+                    { opacity: 0, y: 26 },
+                    { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, ease: 'power3.out' },
+                    '-=0.25'
+                )
+                .fromTo('.hero-visual',
+                    { opacity: 0, scale: 0.94, y: 20 },
+                    { opacity: 1, scale: 1, y: 0, duration: 0.85, ease: 'power3.out' },
+                    '-=0.6'
+                );
+
+            // 2. Flutuação contínua na Hero (Badges, Ursinho e Borboleta)
+            gsap.to('.floating-badge-1', { y: -10, duration: 2.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+            gsap.to('.floating-badge-2', { y: 10, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+            gsap.to('.hero-float-bear', { y: -14, rotation: 6, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+            gsap.to('.hero-float-butterfly', { y: 12, rotation: -8, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+            // 3. Pulso suave na bolinha exclusiva do WhatsApp
+            gsap.to('#whatsapp-float-btn span:last-child', {
+                scale: 1.07,
+                duration: 1.4,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut'
+            });
+
+            // 4. Marquee Infinito
+            gsap.to('.marquee-content', {
+                xPercent: -100,
+                repeat: -1,
+                duration: 24,
+                ease: 'none'
+            });
+
+            // 5. ScrollTrigger seguro para .reveal-up
+            gsap.utils.toArray('.reveal-up').forEach((el) => {
+                gsap.fromTo(el,
+                    { opacity: 0, y: 32 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.75,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 90%',
+                            once: true
+                        }
+                    }
+                );
+            });
+
+            // 6. Parallax suave na borboleta e no ursinho da seção Sobre
+            gsap.to('.parallax-butterfly', {
+                y: 80,
+                rotation: 18,
+                ease: 'none',
+                scrollTrigger: { trigger: '#sobre', start: 'top bottom', end: 'bottom top', scrub: 1 }
+            });
+            gsap.to('.parallax-bear', {
+                y: -60,
+                rotation: -10,
+                ease: 'none',
+                scrollTrigger: { trigger: '#sobre', start: 'top bottom', end: 'bottom top', scrub: 1 }
+            });
+        });
+    </script>
+</body>
+</html>
